@@ -1,6 +1,6 @@
 // Settings: the way to the profile, the theme choice (R11.6), what MindPin does with the
-// user's data (R8.1, R8.5), and the app's version. Backup, export, sign-out, and account
-// deletion arrive with their own tasks (T122).
+// user's data (R7.1, R8.1, R8.2, R8.5), and the app's version. Export arrives with its own
+// task (T121).
 // There is no Figma frame for this screen; it follows the other frames (design.md).
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
@@ -18,7 +18,7 @@ import { useTabBarSpace } from '../navigation/tabBarSpace';
 import { chooseTheme } from './themePreference';
 
 const CHOICES: ThemePreference[] = ['system', 'light', 'dark'];
-const PROMISES = ['onPhone', 'contacts', 'location'] as const;
+const PROMISES = ['onPhone', 'account', 'backup', 'contacts', 'location'] as const;
 
 export function SettingsScreen() {
   const styles = useStyles();

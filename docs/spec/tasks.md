@@ -131,7 +131,7 @@ address, and the whole flow takes under 10 seconds.
 - [X] T044 [US1] Save service that writes first and resolves or geocodes afterwards, in `src/features/save/savePlace.ts` (depends on T016, T017, T039, T040, T042) (R1.3, R1.5, R3.11)
 - [X] T045 [US1] Contact picker with strings in `src/i18n/en/people.json`, in `src/features/people/ContactPicker.tsx` (depends on T041, T042) (R3.1 to R3.4)
 - [X] T046 [US1] Save sheet with map preview (`react-native-maps`), address, source line, label chips, notes, tags, duplicate prompt, and no-location state, strings in `src/i18n/en/save.json`, in `src/features/save/SaveSheet.tsx` (depends on T037, T043, T044, T045) (R1.2 to R1.4, R4.1, R4.2)
-- [ ] T047 [US1] Android share target: `ACTION_SEND` `text/plain` intent filter through a config plugin in `app.json`, a translucent route `app/share.tsx` that shows the save sheet over the source app and returns to it after Save (depends on T046) (R1.1, R1.2, R1.3)
+- [X] T047 [US1] Android share target (built 2026-11-28 as the intent filter in `app.json`, the local module `modules/share-inbox`, `src/features/share/`, and the route `app/share.tsx`; it must be seen working on a phone, from WhatsApp first). Original wording: Android share target: `ACTION_SEND` `text/plain` intent filter through a config plugin in `app.json`, a translucent route `app/share.tsx` that shows the save sheet over the source app and returns to it after Save (depends on T046) (R1.1, R1.2, R1.3)
 - [ ] T048 [US1] iOS Share Extension that shows the same save sheet and writes to the same database through an App Group, configured in `app.json` with extension code under `targets/share-extension/`; before first sign-in it stores the share and asks the user to open MindPin (depends on T046) (R1.1, R7.6)
 - [ ] T138 [US1] Detect live-location shares and flag them as snapshots in `src/parser/parseShared.ts`, with tests in `src/parser/parseShared.test.ts`, once a sample live-location share is recorded in the parser table in `design.md` (blocked: finding U4) (R2.5)
 
@@ -242,7 +242,9 @@ appears at the top of its history. A place unvisited for 7 months appears on the
 
 ## Phase 1.7: User Story 5 - Account and sign-in (Priority: P3)
 
-**Goal**: the user signs in once at first launch with phone, Google, email link, or Apple.
+**Withdrawn 2026-11-28 (owner decision): there is no sign-in or account in v1 (R7). None of the unticked tasks in this phase are to be built. They are kept here as a record.**
+
+**Goal** (withdrawn): the user signs in once at first launch with phone, Google, email link, or Apple.
 
 **Independent test**: a fresh install shows only the welcome screen; signing in by phone with the
 SMS code leads to the name prompt and then Home. A share received before sign-in opens in the save
@@ -274,7 +276,9 @@ sheet after sign-in.
 
 ## Phase 1.8: User Story 6 - Backup, restore, and export (Priority: P3)
 
-**Goal**: data is backed up encrypted from sign-in and comes back on a new phone.
+**Changed 2026-11-28 (owner decision): MindPin has no backup service of its own in v1 and relies on the phone's backup (R8.2, T166). Of the unticked tasks in this phase only the export (T121) and the Settings screen (T122, without the backup switch, sign-out, and account deletion) remain; the rest are withdrawn and kept as a record.**
+
+**Goal** (changed): the data is part of the phone's own backup, and can be exported as a file.
 
 **Independent test**: sign in on phone A, save a place, wait 5 minutes; sign in on phone B with the
 same account and platform; restore brings back the place without asking for a code, and the
@@ -351,6 +355,7 @@ pending place; buying the unlock saves it, and a restore on another phone keeps 
 - [X] T149 [P] Theme choice tests in `src/features/settings/themePreference.test.ts`, `src/features/settings/SettingsScreen.test.tsx`, and `src/features/home/HomeScreen.test.tsx`: a choice applies at once, is remembered, and can be switched from Home (R11.6)
 - [X] T150 Theme choice in `src/ui/theme.ts` and `src/features/settings/themePreference.ts`, the switch in `src/ui/ThemeToggle.tsx`, and the Settings screen in `src/features/settings/SettingsScreen.tsx` with its Appearance section (R11.6)
 - [X] T151 Floating + button on Home in `src/ui/AddMenu.tsx` offering New note and Add place, replacing the + in the bottom bar, with tests in `src/ui/AddMenu.test.tsx` (R4.7, R6.5)
+- [X] T166 No account (R7, R8.2): remove the sign-in build flag, turn on the phone's backup with encryption required (`plugins/withPhoneBackup.js`, `app.json`), and say so in Settings
 - [X] T165 Tags as pills in `src/ui/TagsField.tsx`, used by the Save sheet and the edit-place form (R4.2)
 - [X] T164 Slide a place or a note on a person's screen for Edit and Delete, in `src/features/people/PersonView.tsx` and `PersonScreen.tsx` (R4.4, R10.10)
 - [X] T163 Settings before sign-in: the profile row, the data statement, and the version, in `src/features/settings/SettingsScreen.tsx` (R8.1, R8.5); T122 still adds backup, export, sign-out, and account deletion

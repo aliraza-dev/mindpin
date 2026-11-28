@@ -1,21 +1,19 @@
 # MindPin v1: Design
 
-MindPin is local-first: the phone's database is the source of truth, and the backend exists only for sign-in and encrypted backup. Purchases go through the app stores.
+MindPin is local-first: the phone's database is the source of truth. There is no MindPin backend, no account, and no sign-in in v1 (decided 2026-11-28); backup is the phone's own. Purchases go through the app stores.
 
 ## Components
 
 | Component | Responsibility | Technology (assumed) |
 | --- | --- | --- |
 | App shell | Screens, navigation, state | React Native, Expo, TypeScript, Expo Router |
-| Share target | Receives shared text and links, opens the save sheet | iOS Share Extension, Android intent filter (ACTION_SEND text/plain) |
+| Share target | Receives shared text and links, opens the save sheet | Android: an intent filter for `ACTION_SEND` `text/plain` in `app.json`, and the local native module `modules/share-inbox`, which hands the text to the app once and can put MindPin behind the sending app again. iOS Share Extension: not built yet (T048) |
 | Link parser | Turns shared content into coordinates and an address | Pure TypeScript module, fully unit tested |
 | Local database | Stores people, memories, visits | SQLite with full-text search (FTS5) |
 | Contacts bridge | Reads contacts on request, never uploads them | expo-contacts |
 | Maps | Map preview, pin map | react-native-maps: Google Maps on Android (needs the key `GOOGLE_MAPS_ANDROID_KEY` when the app is built), Apple Maps on iOS (no key). Shown only when the key is set, the phone is online, and the place has a pin; otherwise the address stands in. A build with no key carries a stand-in value that cannot load a map, so a map view can never crash the app |
 | Address lookup | Turns coordinates into an address and an address into coordinates, without asking for the location permission | Local native module `modules/place-geocoder`: Android `Geocoder`, iOS `CLGeocoder` |
-| Auth | Phone (SMS code with auto-fill), Google, email sign-in link, Sign in with Apple on iOS | Supabase Auth |
-| Backup | Encrypts the database and uploads it | AES-256 on device, Supabase Storage |
-| Backup key | Generates and keeps the backup key; the server never sees it | iCloud Keychain (synchronizable item) on iOS, Google Block Store on Android; recovery code as fallback |
+| Backup | Left to the phone. The database is part of the phone's own backup, and on Android only where that backup is encrypted with the user's screen lock | Android Auto Backup with backup rules that require client-side encryption (`plugins/withPhoneBackup.js`); iCloud or computer backup on iOS |
 | Purchases | One-time unlock | RevenueCat or platform billing |
 
 ## Save flow
@@ -223,7 +221,7 @@ These apply to every task. They sit beside the privacy rules in the constitution
 | The network is used only for known hosts over https | Short links are requested only when they belong to a known map service; anything else is never fetched |
 | Database queries never contain user text | Every query passes values as parameters |
 | Personal data never reaches logs | Only the logger may print, and it accepts event names and an allow-list of fields |
-| Data leaves the phone only through MindPin's encrypted backup | Android's own app backup is turned off (`allowBackup: false`), so the database is not copied to Google Drive outside that encryption |
+| Data leaves the phone only in the phone's own encrypted backup, or when the user shares or exports it | Android's app backup is on (`allowBackup: true`) with rules that require client-side encryption, so the database is copied to the user's Google account only when it is encrypted with their screen lock; a phone with no screen lock makes no backup. Device-to-device transfer during phone setup is allowed |
 | Sharing shows only what the user would expect | Shared text holds a label, address, and maps link, never notes or tags |
 | Permissions are the minimum | A new package's permissions are checked before it is installed; unused ones are blocked in `app.json`. The location permissions are blocked outright, so no package can add them |
 | Typed text is bounded | Every form field is trimmed and checked against the limits in "Limits on typed text" before it is written |

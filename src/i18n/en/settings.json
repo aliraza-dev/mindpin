@@ -20,12 +20,14 @@
     "title": "Your data",
     "onPhone": "Your people, places, and notes are stored on this phone.",
     "contacts": "Your address book is never uploaded.",
-    "location": "MindPin does not track where you are."
+    "location": "MindPin does not track where you are.",
+    "account": "There is no account and no sign-in. Nothing you save is sent to MindPin.",
+    "backup": "Backup is your phone's own. On Android, turn on backup in the phone's settings and set a screen lock: the copy is then locked with it. On iPhone it is part of iCloud Backup."
   },
   "about": {
     "title": "About MindPin",
     "tagline": "Pin it once. Ask for it anytime.",
     "version": "Version {{version}}"
   },
-  "later": "Backup, export, and your account will appear here once sign-in is built."
+  "later": "Export of your data as a file will be added here."
 }

@@ -40,5 +40,9 @@
     "continue": "Continue",
     "continueA11y": "Continue to save this place",
     "empty": "Paste a link or type an address first."
+  },
+  "share": {
+    "nothing": "Nothing was shared. Share a location from another app and choose MindPin.",
+    "back": "Go to Home"
   }
 }

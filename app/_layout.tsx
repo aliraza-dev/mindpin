@@ -16,6 +16,7 @@ import { purgeDeletedNotesAtStart } from '../src/features/notes/purge';
 import { DidYouVisit } from '../src/features/visits/DidYouVisit';
 import { loadThemePreference } from '../src/features/settings/themePreference';
 import { startBackgroundLookups } from '../src/features/save/lookups';
+import { ShareListener } from '../src/features/share/ShareListener';
 import { initI18n } from '../src/i18n';
 import { useColors, useScheme } from '../src/ui/theme';
 
@@ -56,6 +57,7 @@ export default function RootLayout() {
         screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
       />
       <DidYouVisit />
+      <ShareListener />
     </View>
   );
 }

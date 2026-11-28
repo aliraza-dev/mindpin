@@ -61,6 +61,7 @@ Decisions during the build (2026-11-28):
 - Person colors (R3.12, owner request 2026-11-28): the edit-person form offers a color for the person: none, the theme color, Claude orange (`#D97757`), and eleven sticky-note colors (coral, peach, sand, mint, sage, fog, storm, dusk, blossom, clay, chalk). The choice is stored with the person and fills the person's whole row in Home's People list; the circle with their initials keeps its own tint. The name and details on every color meet 4.5:1. Only the known color names are stored.
 - Notes header (R10.6, owner request 2026-11-28): the Notes title has a note mark before it, in the theme color.
 - Notes list loading (R10.6, owner request 2026-11-28): the list draws its first 30 notes and adds 30 more each time the user scrolls near the end. All notes are still read from the phone's database in one query; only the drawing is gradual.
+- Share target on Android (R1.1 to R1.3, owner request 2026-11-28): MindPin is in Android's share menu for any text or link, from any app. A share opens MindPin on the Save sheet, full screen, rather than as a sheet drawn over the other app; after Save or Cancel the user is taken back to the app they shared from, and MindPin is left on Home. The shared text is held in memory only: it is never put in a screen address, and opening the share screen's address from outside shows a message and nothing else. One share target serves every app; what each app sends is read by the link parser, and a format is added to the parser table only from a recorded sample.
 - Tags field (R4.2, owner request 2026-11-28): typing a comma, or Done on the keyboard, turns the tag being typed into a pill with a cross. A pill is removed with its cross, or with Backspace when nothing has been typed after it. Saved tags open as pills. The limits on tags (10 tags, 40 characters each) are unchanged.
 - Rows on a person's screen (R4.4, R10.10, owner report 2026-11-28): a place or a note listed on a person's screen slides aside for Edit and Delete, like the rows on Home. Delete asks first; for a note the question says it is deleted for good, since this screen has no Undo bar.
 - Settings for now (R8.1, R8.5, R11.6, owner request 2026-11-28): until sign-in and backup exist, Settings holds a row that opens the profile, the theme choice, a short statement of what happens to the user's data (stored on the phone, address book never uploaded, no location tracking), and the app's version.
@@ -105,7 +106,8 @@ Decisions during the build (2026-11-27):
 - Show when each place was last visited.
 - Jot down a standalone note as fast as in a phone's notes app, and optionally link it to a person or place.
 - Find any saved place or note by typing a person, label, or any words in it.
-- Keep all data on the device, with an encrypted backup to the user's account that is on from sign-in.
+- Keep all data on the device, with no account; backup is the phone's own.
+- Find a location someone sent, again, under their name: this is the one thing v1 is built around (owner decision, 2026-11-28).
 
 ## v1 non-goals
 
@@ -122,16 +124,16 @@ Decisions during the build (2026-11-27):
 | Framework | React Native with Expo and TypeScript | Flutter, or native Swift and Kotlin |
 | Platforms | Android and iOS from one codebase, Android first to test | iOS first |
 | Local storage | SQLite on the device | Realm, WatermelonDB |
-| Backend | Supabase (auth and encrypted backup only) | Firebase, or no backend in v1 |
-| Sign-in | Required at first launch, before any other screen (decided 2026-11-25) | Optional, needed only for backup (rejected) |
-| Sign-in methods | Phone (SMS code), Google, email sign-in link (no password), and Sign in with Apple on iOS | Facebook (dropped for v1, 2026-11-25); email with password (rejected) |
+| Backend | None in v1 (decided 2026-11-28) | Supabase for sign-in and encrypted backup (was assumed until 2026-11-28) |
+| Sign-in | None: the app works fully with no account (decided 2026-11-28) | Required at first launch (decided 2026-11-25, withdrawn 2026-11-28) |
+| Backup | The phone's own backup (Android backup, iCloud); no MindPin backup service (decided 2026-11-28) | MindPin's own encrypted backup to the user's account (withdrawn 2026-11-28) |
 | Free limit | 25 saved places, then a one-time unlock | Subscription |
 | Launch market | Pakistan and nearby WhatsApp-heavy markets | Global English launch |
 
 Open questions:
 
 - [ ] Is the name MindPin free on the App Store, Google Play, and as a trademark in the launch market?
-- [x] Should sign-in be optional as assumed, or required? Required at first launch (see Clarifications).
+- [x] Should sign-in be optional as assumed, or required? Neither: there is no sign-in in v1 (2026-11-28; it was required from 2026-11-25 until then).
 - [x] Is Facebook login worth the extra review and maintenance work for v1? No, dropped for v1.
 - [ ] What is the unlock price?
 
@@ -212,32 +214,37 @@ As a user, I want to search everything I saved so that I can find a place in sec
 4. Search SHALL work fully offline.
 5. The app SHALL have a bottom bar with Home, Map, and Settings. The home screen SHALL have a floating + button that offers New note and Add place. The home screen search bar SHALL be plain text search with no microphone; Ask MindPin SHALL NOT appear in v1.
 
-### R7. Account and sign-in
+### R7. No account
 
-As a user, I want to sign in once when I first open the app so that my account is ready for backup and restore.
+As a user, I want MindPin to work the moment I open it so that nothing stands between me and saving a place.
 
-1. On first launch, the app SHALL require sign-in before showing any other screen; there SHALL be no option to continue without an account. Internal test builds MAY skip sign-in behind a build flag; store builds SHALL NOT.
-2. The app SHALL support sign-in by phone number with a 6-digit SMS code, by Google, by an email sign-in link with no password, and on iOS by Sign in with Apple.
-3. WHEN an SMS code is entered incorrectly 5 times, the app SHALL require a new code.
-4. The user SHALL be able to resend the code after 60 seconds.
-5. The user SHALL be able to sign out and to delete the account with all backed-up data.
-6. WHEN a share arrives before the user has ever signed in, the app SHALL keep the shared content until sign-in completes, then open the save sheet with it before any other first-launch step. On Android the app SHALL show sign-in straight away. On iOS, where a share extension cannot open the app, the extension SHALL store the share and tell the user to open MindPin to sign in; the app SHALL then show sign-in and open the stored share.
-7. WHEN the SMS code arrives on the device, the app SHALL fill it in automatically.
-8. After the first sign-in, the app SHALL ask once for the user's first name, pre-filled from Google when available; the user SHALL be able to skip, and the home greeting SHALL then omit the name. WHEN a held share is waiting (R7.6), the prompt SHALL appear after that share is saved.
-9. The welcome screen SHALL describe only v1 features (places and notes).
+Changed 2026-11-28 (owner decision): MindPin has no sign-in and no account in v1. The earlier R7 required sign-in at first launch; its criteria 2 to 7 and 9 are withdrawn, and their numbers are not reused.
+
+1. The app SHALL work fully with no account. First launch SHALL open Home; there SHALL be no sign-in, welcome, or sign-up screen.
+2. Withdrawn (sign-in methods).
+3. Withdrawn (SMS code attempts).
+4. Withdrawn (resending the SMS code).
+5. Withdrawn (sign-out and account deletion: there is no account). The user SHALL still be able to remove their data by deleting people, places, and notes, and by uninstalling the app.
+6. Withdrawn (a share arriving before sign-in). A share SHALL open the save sheet on the very first use of the app.
+7. Withdrawn (SMS code auto-fill).
+8. The user MAY give a first name in the profile; the home greeting SHALL use it, and SHALL omit the name when none is given. The app SHALL NOT ask for it at first launch.
+9. Withdrawn (welcome screen).
+10. The app SHALL NOT send people, places, notes, or visits to any MindPin server in v1: there is none.
 
 ### R8. Privacy and backup
 
 As a user, I want my contacts' addresses kept private so that I can trust the app with them.
 
+Changed 2026-11-28 (owner decision): MindPin runs no backup of its own in v1 and relies on the phone's own backup. The earlier criteria 6 to 8 (backup key, recovery code, upload schedule) are withdrawn, and their numbers are not reused.
+
 1. All places, notes, and visits SHALL be stored on the device.
-2. Backup SHALL turn on automatically when the user signs in, and the sign-in screen SHALL say so. Data SHALL be encrypted on the device before upload. The user SHALL be able to turn backup off in Settings, which SHALL stop further uploads.
-3. WHEN a signed-in user installs the app on a new phone, the app SHALL offer to restore the latest backup.
+2. The app SHALL leave backup to the phone: Android's backup to the user's Google account, and the iPhone's iCloud or computer backup. The database SHALL be included in that backup. On Android the app SHALL allow the backup only where the phone encrypts it with the user's screen lock before upload, so the copy cannot be read by anyone else. Settings SHALL say that backup is the phone's own and where to turn it on.
+3. WHEN the user sets up a new phone from the old phone's backup, the saved people, places, and notes SHALL come back with the app. Moving between Android and iPhone is not covered by the phone's backup; the export (R8.4) is the way across.
 4. The app SHALL offer an export of all data as a file.
 5. The app SHALL NOT track location in the background in v1.
-6. The backup key SHALL be generated on the device, saved in the platform's synced keychain (iCloud Keychain on iOS, Google Block Store on Android), and SHALL NOT be sent to the MindPin server.
-7. WHEN backup first turns on, the app SHALL show a one-time recovery code and ask the user to keep it; WHEN a held share is waiting (R7.6), the code SHALL be shown after that share is saved. WHEN a restore cannot find the key in the keychain (for example after switching between Android and iOS), the app SHALL ask for the recovery code, and SHALL explain that without the key or code the backup cannot be read.
-8. WHILE backup is on, the app SHALL upload 5 minutes after the last change, on Wi-Fi or mobile data, sending all changes since the previous upload in one batch. WHEN the device is offline or the system blocks background work, the upload SHALL run on the next connection or the next app open.
+6. Withdrawn (backup key).
+7. Withdrawn (recovery code).
+8. Withdrawn (upload schedule).
 
 ### R9. Free limit and unlock
 
@@ -245,7 +252,7 @@ As the owner, I want a free tier with a paid unlock so that the app earns revenu
 
 1. The free tier SHALL allow 25 saved places.
 2. WHEN the user tries to save place number 26, the app SHALL show the unlock screen and SHALL keep the pending place until the user decides.
-3. WHEN the purchase succeeds, the limit SHALL be removed immediately and on all the user's devices after restore.
+3. WHEN the purchase succeeds, the limit SHALL be removed immediately, and on another phone using the same store account once the user restores purchases there.
 4. Existing places SHALL stay readable and editable at the limit.
 
 ### R10. Notes
@@ -285,11 +292,11 @@ Added on 2026-11-28 at the owner's request.
 | Area | Requirement |
 | --- | --- |
 | Speed | Save from the share menu completes in under 10 seconds after first-time setup; save sheet opens within 2 seconds of sharing; a new note opens within 1 second; search results within 300 ms; cold start under 3 seconds on a mid-range Android phone |
-| Offline | First sign-in needs a connection; after that, every v1 feature except short-link resolution, address lookup, map tiles, sign-in, backup, purchases, and account deletion works with no connection; offline, maps show the address instead |
+| Offline | Every v1 feature except short-link resolution, address lookup, map tiles, and purchases works with no connection; offline, maps show the address instead |
 | Privacy | No analytics containing addresses, coordinates, or contact names; contacts are read only on the device |
-| Security | Backups encrypted before upload; auth tokens kept in the platform's secure storage |
+| Security | The phone's backup of MindPin is allowed only where the phone encrypts it with the user's screen lock (R8.2); MindPin holds no sign-in tokens |
 | Reliability | No data loss if the app is closed mid-save; database changes use migrations |
 | Accessibility | Touch targets at least 44 px; text contrast at least 4.5:1; screen reader labels on all buttons |
 | Languages | English in v1; all text in translation files so Urdu can be added, including right-to-left layout |
-| Store rules | Permission prompts explain their purpose; account deletion is available in the app; Sign in with Apple is offered on iOS (R7.2) |
+| Store rules | Permission prompts explain their purpose; there is no account, so no account deletion or Sign in with Apple is needed |
 | Testing | Unit tests for the link parser and database layer; one end-to-end test per requirement R1 to R6 |

@@ -8,9 +8,6 @@
       "distribution": "internal",
       "android": {
         "buildType": "apk"
-      },
-      "env": {
-        "MINDPIN_SKIP_SIGN_IN": "1"
       }
     }
   }

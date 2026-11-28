@@ -26,20 +26,21 @@ MindPin holds other people's addresses; trust is the product.
 - The device address book MUST NOT be uploaded. Contacts are read on the device only, on
   request, after a permission prompt that states its purpose.
 - The app MUST NOT track location in the background.
-- Backup turns on at sign-in. Data MUST be encrypted on the device (AES-256) before upload,
-  the user MUST be told backup is on, and the user MUST be able to turn it off.
-- Auth tokens MUST live in the platform's secure storage. Secrets MUST live in `.env` files,
-  which are never committed and never read by agents.
+- MindPin has no account and no server in v1, and sends the user's data nowhere itself.
+  Backup is the phone's own. On Android it MUST be allowed only where the phone encrypts the
+  backup with the user's screen lock before upload, and the user MUST be told that backup is
+  the phone's own.
+- Secrets MUST live in `.env` files, which are never committed and never read by agents.
 
 Rationale: a single leak of a contact's home address would end user trust permanently.
 
 ### III. Local-First and Offline
 
-The phone's SQLite database is the source of truth; the backend exists only for sign-in and
-encrypted backup. Purchases go through the app stores.
+The phone's SQLite database is the source of truth; there is no MindPin backend in v1.
+Purchases go through the app stores.
 
 - Every v1 feature MUST work with no connection, except short-link resolution, address
-  lookup, map tiles, sign-in, backup, purchases, and account deletion. Offline, maps show the
+  lookup, map tiles, and purchases. Offline, maps show the
   saved address in place of map tiles.
 - A share received offline MUST still be saved; network-dependent resolution is queued as
   `pending_resolve` and retried on the next connection.
@@ -55,7 +56,7 @@ Capture must be faster than asking again. These budgets are acceptance criteria,
 - Saving a shared location MUST take under 10 seconds end to end: from picking MindPin in the
   system share menu to Save completing and the user being back in the chat app.
 - The budgets apply to every save after first-time setup. One-time steps are exempt: the first
-  sign-in, the first contacts permission prompt, the backup recovery code, and the unlock
+  contacts permission prompt and the unlock
   screen when the free limit is reached. Each MUST appear only when needed and MUST NOT lose
   the share being saved.
 - The save sheet MUST open within 2 seconds of sharing.
@@ -107,13 +108,13 @@ Rationale: a small, fast, finished v1 beats a broad, unfinished one.
 ## Technology and Quality Constraints
 
 - Stack: React Native with Expo and TypeScript (strict), Expo Router; SQLite with FTS5 on the
-  device; Supabase for auth and encrypted backup only. Android is tested first, then iOS.
+  device; no backend in v1. Android is tested first, then iOS.
   Changes to these choices are made in the spec's "Assumptions and open decisions" table first.
 - Code conventions: named exports only, except where Expo Router requires default exports for
   screens. Tests live next to source (`foo.ts` beside `foo.test.ts`). Layout follows `app/`,
   `src/parser/`, `src/db/`, `src/features/`, `src/ui/`, `src/i18n/`.
-- Store rules: permission prompts explain their purpose, account deletion is available in the
-  app, and Sign in with Apple is offered on iOS when Google sign-in is.
+- Store rules: permission prompts explain their purpose. There is no account, so no account
+  deletion or Sign in with Apple is needed.
 
 ## Development Workflow
 
@@ -137,4 +138,12 @@ Rationale: a small, fast, finished v1 beats a broad, unfinished one.
 - Every task review and plan (`/speckit-plan`, `/speckit-analyze`) MUST check compliance with
   these principles; any deviation MUST be justified in writing and approved by the owner.
 
-**Version**: 2.1.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-11-25
+### Amendments
+
+- 3.0.0, 2026-11-28, by the owner: sign-in, accounts, and MindPin's own encrypted backup are
+  removed from v1. Principle II's backup rule is redefined (the phone's own backup, allowed on
+  Android only when encrypted with the screen lock), and principles III and IV and the
+  technology constraints no longer mention sign-in. Reflected in `docs/spec/requirements.md`
+  (R7, R8), `docs/spec/design.md`, `docs/spec/tasks.md`, and `CLAUDE.md`.
+
+**Version**: 3.0.0 | **Ratified**: 2026-11-25 | **Last Amended**: 2026-11-28

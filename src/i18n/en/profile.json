@@ -2,7 +2,7 @@
   "title": "Your profile",
   "back": "Go back",
   "noNameMark": "?",
-  "onPhone": "Kept on this phone only.",
+  "onPhone": "Kept on this phone.",
   "firstName": "First name",
   "firstNameHint": "Home greets you by this name. Leave it empty for no name.",
   "tooLong": "Use 50 characters or fewer.",
@@ -10,7 +10,7 @@
   "saveA11y": "Save your first name",
   "saveFailed": "Your name could not be saved. Try again.",
   "loadFailed": "This screen could not be loaded. Go back and try again.",
-  "later": "Sign-in and backup will be added here later.",
+  "later": "MindPin has no account. This name is only used to greet you.",
   "counts": {
     "people_one": "Person",
     "people_other": "People",

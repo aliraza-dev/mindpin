@@ -18,9 +18,6 @@ module.exports = ({ config }) => ({
   ],
   extra: {
     ...config.extra,
-    // MINDPIN_SKIP_SIGN_IN=1 is set only for the internal tester build (R7.1); store build
-    // profiles must never set it.
-    skipSignIn: process.env.MINDPIN_SKIP_SIGN_IN === '1',
     // Only whether a key was given, never the key itself.
     androidMapsKeySet: androidMapsKey.length > 0,
   },
