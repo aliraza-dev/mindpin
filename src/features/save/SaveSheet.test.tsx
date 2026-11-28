@@ -1,6 +1,6 @@
 // T034: the save sheet (R1.3, R1.4, R1.5, R2.3, R3.5, R3.11, R4.1, R4.2).
 import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
-import { Alert } from 'react-native';
+import { Alert, Share } from 'react-native';
 
 import { getDatabase } from '../../db/database';
 import { createPlace, getMemory, listNotes } from '../../db/memories';
@@ -13,6 +13,22 @@ import { deviceContacts } from '../people/contacts';
 import { deviceLookups } from './lookups';
 import { SaveSheet } from './SaveSheet';
 
+// No live-location sample has been recorded yet, so the parser never marks one (T138). For the
+// test, shared text that starts with LIVE is read as a live location.
+jest.mock('../../parser/parseShared', () => {
+  const actual = jest.requireActual<typeof import('../../parser/parseShared')>(
+    '../../parser/parseShared',
+  );
+  return {
+    ...actual,
+    parseShared: (text: string) => {
+      const parsed = actual.parseShared(text.replace(/^LIVE /, ''));
+      return text.startsWith('LIVE ') && parsed.kind === 'coordinates'
+        ? { ...parsed, snapshot: true }
+        : parsed;
+    },
+  };
+});
 jest.mock('react-native-safe-area-context', () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
@@ -306,5 +322,25 @@ describe('SaveSheet', () => {
       personName: 'Ahmed Sample',
       place: { address: 'House 22, Sample Street' },
     });
+  });
+
+  it('says plainly when the pin was a live location, and offers to ask for a fixed pin (R2.5)', async () => {
+    const share = jest
+      .spyOn(Share, 'share')
+      .mockResolvedValue({ action: 'sharedAction', activityType: undefined });
+    await open('LIVE https://maps.google.com/?q=31.5204,74.3587');
+    expect(await screen.findByText('This was a live location')).toBeTruthy();
+    await fireEvent.press(
+      screen.getByRole('button', { name: 'Send a message asking for a fixed pin' }),
+    );
+    expect(share).toHaveBeenCalledWith({ message: expect.stringContaining('not a live location') });
+    // It can still be saved as it is.
+    expect(save()).toBeTruthy();
+  });
+
+  it('shows no live-location notice for an ordinary pin', async () => {
+    await open('https://maps.google.com/?q=31.5204,74.3587');
+    await screen.findByText('Main Boulevard, Gulberg');
+    expect(screen.queryByText('This was a live location')).toBeNull();
   });
 });

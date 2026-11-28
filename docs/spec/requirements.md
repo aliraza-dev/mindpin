@@ -159,7 +159,7 @@ As a user, I want MindPin to understand whatever format the location arrives in 
 2. WHEN a short link is shared, the app SHALL follow its redirect to get coordinates.
 3. WHEN coordinates are found, the app SHALL look up a readable address and show it with a map preview.
 4. WHEN only an address is shared with no coordinates, the app SHALL save the text and try to look up coordinates.
-5. WHEN a live location is shared, the app SHALL save the position at that moment and label it as a snapshot.
+5. WHEN a live location is shared, the app SHALL save the position at that moment and label it as a snapshot. The save sheet SHALL say plainly that a live location stops updating and that the pin may not be the person's address, and SHALL offer to send them a request for a fixed pin (added 2026-11-28).
 
 ### R3. Link a place to a person
 

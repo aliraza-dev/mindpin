@@ -12,7 +12,7 @@
     "plain_coordinates": "Pin found in the shared text",
     "text": "Address from the text",
     "typed": "Address you typed",
-    "snapshot": "Live location, saved as it was when shared"
+    "snapshot": "Live location, as it was when shared"
   },
   "addressLater": "The address will be added when you are online.",
   "linkLater": "The link will be opened when you are online.",
@@ -44,5 +44,12 @@
   "share": {
     "nothing": "Nothing was shared. Share a location from another app and choose MindPin.",
     "back": "Go to Home"
+  },
+  "live": {
+    "title": "This was a live location",
+    "message": "A live location stops updating when its time runs out, so this pin is only where they were when it was shared. It may not be their address. Ask them for a fixed pin to be sure.",
+    "ask": "Ask for a fixed pin",
+    "askA11y": "Send a message asking for a fixed pin",
+    "askMessage": "Could you send me the place as a pin (your current location or the address), not a live location? A live one stops working after a while."
   }
 }

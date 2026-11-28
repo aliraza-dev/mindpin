@@ -11,6 +11,7 @@ import {
   Platform,
   Pressable,
   ScrollView,
+  Share,
   StyleSheet,
   Text,
   View,
@@ -274,6 +275,15 @@ export function SaveSheet({
     }
   };
 
+  // Hands a short request for a fixed pin to the share menu, for the user to send back.
+  const askForPin = async () => {
+    try {
+      await Share.share({ message: t('save:live.askMessage') });
+    } catch {
+      // The share menu was closed or is unavailable; there is nothing to recover.
+    }
+  };
+
   const statusLine = !preview
     ? t('save:finding')
     : location.kind === 'needs_resolve'
@@ -383,6 +393,20 @@ export function SaveSheet({
                     </View>
                   </View>
                 )}
+
+                {/* A live location is only where they were at that moment (R2.5). */}
+                {pin?.snapshot ? (
+                  <View accessibilityRole="alert" style={styles.live}>
+                    <Text style={styles.liveTitle}>{t('save:live.title')}</Text>
+                    <Text style={styles.liveText}>{t('save:live.message')}</Text>
+                    <Button
+                      variant="secondary"
+                      label={t('save:live.ask')}
+                      accessibilityLabel={t('save:live.askA11y')}
+                      onPress={askForPin}
+                    />
+                  </View>
+                ) : null}
 
                 <ContactPicker
                   text={personText}
@@ -522,6 +546,19 @@ const useStyles = themed((colors) =>
     address: { fontFamily: tokens.font.bodyBold, fontSize: 15, color: colors.text },
     status: { fontFamily: tokens.font.body, fontSize: 13, color: colors.mutedText },
     source: { fontFamily: tokens.font.bodyBold, fontSize: 12, color: colors.tealText },
+    live: {
+      gap: 8,
+      padding: 12,
+      borderRadius: tokens.radius.input,
+      backgroundColor: colors.amberTint,
+    },
+    liveTitle: { fontFamily: tokens.font.bodyBold, fontSize: 14, color: colors.amberText },
+    liveText: {
+      fontFamily: tokens.font.body,
+      fontSize: 14,
+      lineHeight: 20,
+      color: colors.amberTagText,
+    },
     message: { fontFamily: tokens.font.body, fontSize: 14, color: colors.secondaryText },
     duplicate: {
       gap: 9,
