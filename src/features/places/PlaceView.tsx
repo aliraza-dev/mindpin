@@ -114,24 +114,31 @@ export function PlaceView(props: Props) {
           />
         </View>
 
+        {/* What you need at the door, large enough to read at a glance (R4.11). It is shown
+            whenever the place is opened: MindPin does not know when you arrive. */}
         {hasNotes ? (
-          <View style={styles.card}>
-            <Text accessibilityRole="header" style={styles.cardTitle}>
-              {t('places:notes')}
+          <View testID="arrival-card" style={styles.arrival}>
+            <Text accessibilityRole="header" style={styles.arrivalTitle}>
+              {t('places:arrival.title')}
             </Text>
             {place.tags.length > 0 ? (
-              <View style={styles.tags}>
+              <View style={styles.arrivalTags}>
                 {place.tags.map((tag, index) => {
                   const code = isCodeTag(tag);
                   return (
-                    <View key={`${index}-${tag}`} style={[styles.tag, code && styles.codeTag]}>
-                      <Text style={code ? styles.codeTagText : styles.tagText}>{tag}</Text>
+                    <View
+                      key={`${index}-${tag}`}
+                      style={[styles.arrivalTag, code && styles.arrivalCode]}
+                    >
+                      <Text style={code ? styles.arrivalCodeText : styles.arrivalTagText}>
+                        {tag}
+                      </Text>
                     </View>
                   );
                 })}
               </View>
             ) : null}
-            {place.notes ? <Text style={styles.notes}>{place.notes}</Text> : null}
+            {place.notes ? <Text style={styles.arrivalNotes}>{place.notes}</Text> : null}
           </View>
         ) : null}
 
@@ -244,6 +251,37 @@ const useStyles = themed((colors) =>
     },
     cardHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     cardTitle: { fontFamily: tokens.font.bodyBold, fontSize: 14, color: colors.text },
+    // The "when you get there" card: larger than the others, on the theme's wash.
+    arrival: {
+      marginTop: 16,
+      padding: 16,
+      gap: 12,
+      borderRadius: tokens.radius.cardMax,
+      backgroundColor: colors.tealSoft,
+    },
+    arrivalTitle: { fontFamily: tokens.font.headingBold, fontSize: 18, color: colors.tealText },
+    arrivalTags: { flexDirection: 'row', flexWrap: 'wrap', gap: 9 },
+    arrivalTag: {
+      minHeight: 40,
+      paddingHorizontal: 14,
+      paddingVertical: 8,
+      borderRadius: 12,
+      backgroundColor: colors.surface,
+      justifyContent: 'center',
+    },
+    arrivalCode: { backgroundColor: colors.amberTint },
+    arrivalTagText: { fontFamily: tokens.font.bodyBold, fontSize: 17, color: colors.text },
+    arrivalCodeText: {
+      fontFamily: tokens.font.headingBold,
+      fontSize: 20,
+      color: colors.amberTagText,
+    },
+    arrivalNotes: {
+      fontFamily: tokens.font.body,
+      fontSize: 17,
+      lineHeight: 25,
+      color: colors.text,
+    },
     total: { fontFamily: tokens.font.body, fontSize: 12, color: colors.secondaryText },
     tags: { marginTop: 11, flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     tag: {

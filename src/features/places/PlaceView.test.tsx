@@ -175,8 +175,21 @@ describe('PlaceView', () => {
       linkedNotes: [],
     }).view;
     expect(screen.queryByText('Sample Person')).toBeNull();
-    expect(screen.queryByText('Notes')).toBeNull();
+    expect(screen.queryByTestId('arrival-card')).toBeNull();
     expect(screen.queryByText(/Notes about this place/)).toBeNull();
     expect(screen.getByRole('header', { name: 'Home' })).toBeTruthy();
+  });
+
+  it('shows the tags and notes in a large "When you get there" card (R4.11)', async () => {
+    await setup().view;
+    expect(screen.getByRole('header', { name: 'When you get there' })).toBeTruthy();
+    const card = screen.getByTestId('arrival-card');
+    expect(card).toBeTruthy();
+    for (const tag of place.tags) expect(screen.getByText(tag)).toBeTruthy();
+    if (place.notes) {
+      const notes = StyleSheet.flatten(screen.getByText(place.notes).props.style);
+      // Large enough to read at a glance.
+      expect(notes.fontSize).toBeGreaterThanOrEqual(17);
+    }
   });
 });

@@ -54,6 +54,26 @@ describe('placeShareText (R4.6)', () => {
   });
 });
 
+describe('placeShareText with the label and the user\u2019s choice (R4.6)', () => {
+  const full = { ...place(), tags: ['Gate code 4471', '2nd floor'], notes: ' Ring twice ' };
+
+  it('starts with the label when asked, and still leaves notes and tags out', () => {
+    const text = placeShareText(full, { label: true }) as string;
+    expect(text.split('\n')[0]).toBe(full.title);
+    expect(text).not.toContain('4471');
+    expect(text).not.toContain('Ring twice');
+  });
+
+  it('adds tags and notes only when the user chose to include them', () => {
+    const text = placeShareText(full, { label: true, details: true }) as string;
+    expect(text.endsWith('Gate code 4471, 2nd floor\nRing twice')).toBe(true);
+    // A place with neither adds nothing.
+    expect(placeShareText(place(), { label: true, details: true })).toBe(
+      placeShareText(place(), { label: true }),
+    );
+  });
+});
+
 describe('personPlacesShareText (R4.8)', () => {
   it('lists each place with its label, address, and maps link', () => {
     const text = personPlacesShareText([

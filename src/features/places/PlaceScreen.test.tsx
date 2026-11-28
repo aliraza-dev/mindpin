@@ -1,6 +1,6 @@
 // T054: the place screen loads its own data and performs Navigate, I'm here, Share, Edit, and
 // Delete, and shows the map only when it can.
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 import { Alert, Share } from 'react-native';
 
 import { getDatabase } from '../../db/database';
@@ -137,7 +137,16 @@ describe('PlaceScreen', () => {
     expect(await listVisits(db, place.id)).toMatchObject([{ source: 'manual', note: null }]);
   });
 
-  it('shares the address and a maps link, never the notes or tags (R4.6)', async () => {
+  // Presses a button of the question last shown.
+  const choose = async (text: string) => {
+    const calls = (Alert.alert as jest.Mock).mock.calls;
+    const buttons = calls[calls.length - 1][2] as { text: string; onPress?: () => void }[];
+    await act(async () => {
+      buttons.find((button) => button.text === text)?.onPress?.();
+    });
+  };
+
+  it('asks before sharing a place with notes or tags, and leaves them out by default (R4.6)', async () => {
     const { place } = await seeded();
     const share = jest
       .spyOn(Share, 'share')
@@ -145,11 +154,41 @@ describe('PlaceScreen', () => {
     await render(<PlaceScreen placeId={place.id} />);
     await fireEvent.press(await screen.findByRole('button', { name: 'Share Home' }));
 
+    // Nothing is shared until the question is answered, and its first answer is the safe one.
+    expect(share).not.toHaveBeenCalled();
+    const buttons = (Alert.alert as jest.Mock).mock.calls[0][2] as { text: string }[];
+    expect(buttons.map((button) => button.text)).toEqual([
+      'Location only',
+      'Include my notes and tags',
+      'Cancel',
+    ]);
+
+    await choose('Location only');
     const message = share.mock.calls[0][0].message as string;
     expect(message).toBe(
-      'House 22, Sample Street\nhttps://www.google.com/maps/search/?api=1&query=1.5%2C2.5',
+      'Home\nHouse 22, Sample Street\nhttps://www.google.com/maps/search/?api=1&query=1.5%2C2.5',
     );
     expect(message).not.toContain('4471');
+    expect(message).not.toContain('White gate');
+  });
+
+  it('includes the notes and tags only when the user chooses that (R4.6)', async () => {
+    const { place } = await seeded();
+    const share = jest
+      .spyOn(Share, 'share')
+      .mockResolvedValue({ action: 'sharedAction', activityType: undefined });
+    await render(<PlaceScreen placeId={place.id} />);
+    await fireEvent.press(await screen.findByRole('button', { name: 'Share Home' }));
+    await choose('Include my notes and tags');
+    const message = share.mock.calls[0][0].message as string;
+    expect(message).toContain('Gate code 4471');
+    expect(message).toContain('White gate');
+
+    // Cancel shares nothing.
+    share.mockClear();
+    await fireEvent.press(screen.getByRole('button', { name: 'Share Home' }));
+    await choose('Cancel');
+    expect(share).not.toHaveBeenCalled();
   });
 
   it('shows the map with the pin when the build has a maps key and the phone is online', async () => {

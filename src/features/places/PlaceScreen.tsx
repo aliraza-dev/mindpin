@@ -91,17 +91,32 @@ export function PlaceScreen({ placeId }: Props) {
     }
   };
 
-  const share = async () => {
-    const message = placeShareText(place);
-    if (!message) {
-      Alert.alert(t('places:nothingToShare'));
-      return;
-    }
+  const send = async (details: boolean) => {
+    const message = placeShareText(place, { label: true, details });
+    if (!message) return;
     try {
       await Share.share({ message });
     } catch {
       // The share sheet was closed or is unavailable; there is nothing to recover.
     }
+  };
+
+  // Sends the pin back out (R4.6). Notes and tags can hold gate codes, so a place that has
+  // any asks first, and the first choice leaves them out.
+  const share = () => {
+    if (!placeShareText(place)) {
+      Alert.alert(t('places:nothingToShare'));
+      return;
+    }
+    if (place.tags.length === 0 && !place.notes?.trim()) {
+      void send(false);
+      return;
+    }
+    Alert.alert(t('places:shareChoice.title'), t('places:shareChoice.message'), [
+      { text: t('places:shareChoice.pinOnly'), onPress: () => void send(false) },
+      { text: t('places:shareChoice.withDetails'), onPress: () => void send(true) },
+      { text: t('places:shareChoice.cancel'), style: 'cancel' },
+    ]);
   };
 
   const remove = async () => {

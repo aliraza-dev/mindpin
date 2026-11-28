@@ -42,7 +42,7 @@ Decisions during the build (2026-11-26):
 - MindPin only reads contacts; the permission to edit contacts is blocked in the app config.
 - Navigate (R4.5) opens the phone's default maps app on Android (or its app chooser) and Apple Maps on iOS, falling back to a Google Maps web link. Choosing a different maps app on iOS is not in v1.
 - Message (R3.10) opens WhatsApp for numbers saved with a country code. WhatsApp rejects local-format numbers, so a local mobile number is first converted using the phone's region, for the launch market only (Pakistan: `03…` becomes `+92 3…`). Any other local number opens SMS.
-- Shared text (R4.6, R4.8) contains the label, address, and maps link only, never notes or tags, which can hold gate codes.
+- Shared text (R4.6, R4.8) contains the label, address, and maps link. Notes and tags can hold gate codes, so they are never in the text for all of a person's places (R4.8), and for one place (R4.6) only when the user chooses to include them (changed 2026-11-29).
 - Checklists (R10.5): unticking an item moves it back above the ticked items, as in Apple Notes. An item's indented sub-items move with it.
 - Notes list (R10.7): groups use calendar days in the phone's time zone. Today is the current day, Previous 7 days is 1 to 7 days ago, Previous 30 days is 8 to 30 days ago, and older notes are grouped by month and year.
 - Visits: a visit note is kept as one line (R5.4). The home card (R5.5) uses 6 calendar months and also counts a place that was saved over 6 months ago and never visited.
@@ -188,11 +188,12 @@ As a user, I want to label places and keep practical notes so that I have what I
 3. A person SHALL be able to have any number of places.
 4. The user SHALL be able to edit or delete a place, with a confirmation before deleting.
 5. WHEN the user taps Navigate, the app SHALL open the place in the user's preferred maps app.
-6. WHEN the user taps Share, the app SHALL produce a maps link and the address as text for the system share menu.
+6. WHEN the user taps Share, the app SHALL produce the place's label, its address, and a maps link as text for the system share menu. WHEN the place has notes or tags, the app SHALL first ask whether to include them, with leaving them out as the first choice (changed 2026-11-29).
 7. The user SHALL be able to add a place without a share, from the person screen or the Places view, by typing an address or pasting a link; the same save sheet SHALL open.
 8. WHEN the user taps Share places on a person screen, the app SHALL produce one text listing each of that person's places with its label, address, and maps link.
 9. WHEN a place is deleted, it SHALL disappear from every list, the map, and search, together with its visits. Notes linked to it SHALL be kept and SHALL lose only their link to the place.
 10. Editing a place SHALL allow changing its label, address, notes, and tags. WHEN the address of a place with a pin is changed, the pin SHALL stay where it is. WHEN the address of a place with no pin is changed, the app SHALL look up its location again. A place with no pin SHALL keep an address.
+11. WHEN a place that has tags or notes is opened, its screen SHALL show them in a large "When you get there" card, with tags that hold a code set apart. The card SHALL be shown on opening the place; the app SHALL NOT detect arrival (added 2026-11-29).
 
 ### R5. Visits
 

@@ -57,5 +57,15 @@
       "tooManyTags": "Use 10 tags or fewer.",
       "tagTooLong": "Keep each tag to 40 characters or fewer."
     }
+  },
+  "arrival": {
+    "title": "When you get there"
+  },
+  "shareChoice": {
+    "title": "Share this place",
+    "message": "Your notes and tags can hold things like gate codes. They are left out unless you choose to include them.",
+    "pinOnly": "Location only",
+    "withDetails": "Include my notes and tags",
+    "cancel": "Cancel"
   }
 }

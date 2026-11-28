@@ -222,7 +222,7 @@ These apply to every task. They sit beside the privacy rules in the constitution
 | Database queries never contain user text | Every query passes values as parameters |
 | Personal data never reaches logs | Only the logger may print, and it accepts event names and an allow-list of fields |
 | Data leaves the phone only in the phone's own encrypted backup, or when the user shares or exports it | Android's app backup is on (`allowBackup: true`) with rules that require client-side encryption, so the database is copied to the user's Google account only when it is encrypted with their screen lock; a phone with no screen lock makes no backup. Device-to-device transfer during phone setup is allowed |
-| Sharing shows only what the user would expect | Shared text holds a label, address, and maps link, never notes or tags |
+| Sharing shows only what the user would expect | Shared text holds a label, address, and maps link. Notes and tags are added only for one place at a time, after the user picks "Include my notes and tags"; "Location only" is the first choice |
 | Permissions are the minimum | A new package's permissions are checked before it is installed; unused ones are blocked in `app.json`. The location permissions are blocked outright, so no package can add them |
 | Typed text is bounded | Every form field is trimmed and checked against the limits in "Limits on typed text" before it is written |
 | The maps key is locked to this app | A Google Maps key ships inside every Android app that uses it, so it cannot be kept secret. It is restricted in the Google Cloud console to MindPin's package name and signing certificate, and to the Maps SDK for Android only. It is read from `.env` when the app is built and is never committed |
