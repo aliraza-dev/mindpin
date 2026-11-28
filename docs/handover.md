@@ -91,3 +91,18 @@ These work today, but the owner has not confirmed them:
 ## Suggested next step
 
 Get the app onto the owner's phone with EAS Build, then build the Android share target (T047). Sharing from WhatsApp is the core of the product and cannot be judged without both.
+
+## Added on 2026-11-29
+
+MindPin is now built around one thing: a location someone sent you, found again under their name (owner decision).
+
+- **No account.** Sign-in, accounts, and MindPin's own backup are withdrawn from v1 (requirements R7 and R8, constitution 3.0.0). Backup is the phone's own; on Android it is allowed only when the phone encrypts it with the screen lock (`plugins/withPhoneBackup.js`). The sign-in tasks in `tasks.md` are kept as a record and marked withdrawn.
+- **Share into MindPin (T047).** Android's share menu now lists MindPin for any text or link. The native part is the local module `modules/share-inbox` and an intent filter in `app.json`. Not yet seen on a phone.
+- **Built in JavaScript, no rebuild needed:** the live-location notice on the Save sheet (T167), "Take me there" in Home's search (T168), the "When you get there" card on a place (T169), sharing a place with notes and tags only by choice (T170), and Urdu and Arabic (T171).
+- **One cloud build is owed** and covers everything native so far: the blurred bottom bar, the note editor, the share target, right-to-left layout, and the backup rules.
+- **Waiting on the owner:**
+  - Samples of what WhatsApp, Facebook Messenger, and Instagram hand to the share menu for a location, and for a WhatsApp live location (T138). No format is added to the parser without a recorded sample.
+  - A go-ahead for the photo per place, after reading what it means for backup.
+  - Whether to build the home-screen widget now or later.
+  - A native speaker's review of Urdu and Arabic (`src/i18n/TRANSLATIONS.md`).
+- A leftover `android/` folder from a local check of the build configuration may be in the project folder. It is git-ignored and can be deleted.

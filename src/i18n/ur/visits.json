@@ -1,0 +1,27 @@
+{
+  "notVisitedYet": "ابھی تک نہیں گئے",
+  "lastVisited": "آخری دورہ {{when}}",
+  "prompt": {
+    "title": "کیا آپ {{label}} گئے تھے؟",
+    "detail": "آپ نے {{time}} پر راستہ کھولا تھا۔ MindPin آپ کے آنے جانے پر نظر نہیں رکھتا، اس لیے پوچھتا ہے۔",
+    "yes": "ہاں، میں گیا تھا",
+    "yesA11y": "ہاں، {{label}} کا دورہ درج کریں",
+    "no": "نہیں",
+    "noA11y": "نہیں، میں {{label}} نہیں گیا"
+  },
+  "ago": {
+    "now": "ابھی ابھی",
+    "minute_one": "{{count}} منٹ پہلے",
+    "minute_other": "{{count}} منٹ پہلے",
+    "hour_one": "{{count}} گھنٹہ پہلے",
+    "hour_other": "{{count}} گھنٹے پہلے",
+    "day_one": "{{count}} دن پہلے",
+    "day_other": "{{count}} دن پہلے",
+    "week_one": "{{count}} ہفتہ پہلے",
+    "week_other": "{{count}} ہفتے پہلے",
+    "month_one": "{{count}} مہینہ پہلے",
+    "month_other": "{{count}} مہینے پہلے",
+    "year_one": "{{count}} سال پہلے",
+    "year_other": "{{count}} سال پہلے"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "appName": "MindPin",
+  "greeting": {
+    "morning": "صباح الخير",
+    "afternoon": "نهارك سعيد",
+    "evening": "مساء الخير"
+  },
+  "greetingWithName": "{{greeting}}، {{name}}",
+  "searchPlaceholder": "ابحث في الأشخاص والأماكن والملاحظات",
+  "searchA11y": "ابحث في كل ما حفظته",
+  "clearSearchA11y": "مسح البحث",
+  "profileA11y": "فتح ملفك الشخصي",
+  "profileNoName": "؟",
+  "people": "الأشخاص",
+  "peopleA11y": "عرض الأشخاص",
+  "places": "الأماكن",
+  "placesA11y": "عرض الأماكن",
+  "notes": "الملاحظات",
+  "notesA11y": "فتح الملاحظات",
+  "recentlySaved": "المحفوظة مؤخرًا",
+  "results": "النتائج",
+  "noResults": "لا شيء يطابق \"{{text}}\".",
+  "empty": "لم يُحفظ شيء بعد. شارك موقعًا إلى MindPin من تطبيق آخر، أو اضغط + لإضافة مكان أو كتابة ملاحظة.",
+  "emptyPeople": "لا أشخاص بعد. احفظ مكانًا لشخص ما وسيظهر هنا.",
+  "emptyPlaces": "لا أماكن بعد. اضغط + لإضافة مكان.",
+  "add": {
+    "openA11y": "إضافة مكان أو ملاحظة",
+    "closeA11y": "إغلاق قائمة الإضافة",
+    "note": "ملاحظة جديدة",
+    "noteA11y": "كتابة ملاحظة جديدة",
+    "place": "إضافة مكان",
+    "placeA11y": "إضافة مكان يدويًا"
+  },
+  "theme": {
+    "toDarkA11y": "التبديل إلى المظهر الداكن",
+    "toLightA11y": "التبديل إلى المظهر الفاتح"
+  },
+  "swipe": {
+    "editA11y": "تعديل {{name}}",
+    "deleteA11y": "حذف {{name}}"
+  },
+  "placesBadge_zero": "{{count}}\nأماكن",
+  "placesBadge_one": "{{count}}\nمكان",
+  "placesBadge_two": "{{count}}\nمكانان",
+  "placesBadge_few": "{{count}}\nأماكن",
+  "placesBadge_many": "{{count}}\nمكانًا",
+  "placesBadge_other": "{{count}}\nمكان",
+  "noPlacesYet": "لا أماكن بعد",
+  "notVisitedYet": "لم تتم زيارته بعد",
+  "visited": "تمت زيارته {{when}}",
+  "saved": "حُفظ {{when}}",
+  "openPersonA11y": "فتح {{name}}",
+  "openPlaceA11y": "فتح {{label}}",
+  "openNoteA11y": "فتح الملاحظة {{title}}",
+  "untitledNote": "ملاحظة جديدة",
+  "neverVisited": "حُفظ {{when}}، ولم تتم زيارته بعد",
+  "planVisit": "خطّط لزيارة",
+  "planVisitA11y": "فتح {{label}} للتخطيط لزيارة",
+  "loadFailed": "تعذّر تحميل ما حفظته. أغلق التطبيق وافتحه من جديد.",
+  "takeMe": {
+    "title": "خذني إلى {{name}}",
+    "go": "الاتجاهات إلى {{label}}",
+    "goA11y": "فتح الاتجاهات إلى {{label}} عند {{name}}",
+    "choose": "أي مكان؟"
+  }
+}

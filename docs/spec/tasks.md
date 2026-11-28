@@ -355,6 +355,7 @@ pending place; buying the unlock saves it, and a restore on another phone keeps 
 - [X] T149 [P] Theme choice tests in `src/features/settings/themePreference.test.ts`, `src/features/settings/SettingsScreen.test.tsx`, and `src/features/home/HomeScreen.test.tsx`: a choice applies at once, is remembered, and can be switched from Home (R11.6)
 - [X] T150 Theme choice in `src/ui/theme.ts` and `src/features/settings/themePreference.ts`, the switch in `src/ui/ThemeToggle.tsx`, and the Settings screen in `src/features/settings/SettingsScreen.tsx` with its Appearance section (R11.6)
 - [X] T151 Floating + button on Home in `src/ui/AddMenu.tsx` offering New note and Add place, replacing the + in the bottom bar, with tests in `src/ui/AddMenu.test.tsx` (R4.7, R6.5)
+- [X] T171 Urdu and Arabic: `src/i18n/ur/`, `src/i18n/ar/`, built from `scripts/translations/`, with right-to-left layout turned on (`extra.supportsRTL` in `app.json`) and the direction-sensitive parts fixed (back arrow, Settings chevron, the glass lens). Every screen must still be looked at on a phone set to Urdu or Arabic (non-functional: languages)
 - [X] T170 Share a place with its label, and with notes and tags only by the user's choice, in `src/features/share/shareText.ts` and `src/features/places/PlaceScreen.tsx` (R4.6)
 - [X] T169 The "When you get there" card on the place screen, in `src/features/places/PlaceView.tsx` (R4.11)
 - [X] T168 "Take me there" from a typed name: `src/features/home/takeMeThere.ts` and the offer above the search results in `src/features/home/HomeView.tsx` (R6.6)

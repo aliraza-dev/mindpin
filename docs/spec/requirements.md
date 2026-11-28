@@ -299,6 +299,6 @@ Added on 2026-11-28 at the owner's request.
 | Security | The phone's backup of MindPin is allowed only where the phone encrypts it with the user's screen lock (R8.2); MindPin holds no sign-in tokens |
 | Reliability | No data loss if the app is closed mid-save; database changes use migrations |
 | Accessibility | Touch targets at least 44 px; text contrast at least 4.5:1; screen reader labels on all buttons |
-| Languages | English in v1; all text in translation files so Urdu can be added, including right-to-left layout |
+| Languages | English, Urdu, and Arabic (Urdu and Arabic added 2026-11-29). The app follows the phone's language and shows English for any other. Urdu and Arabic are laid out right to left. Their translations are machine-made and marked as such until a native speaker has reviewed them (`src/i18n/TRANSLATIONS.md`). All text is in translation files |
 | Store rules | Permission prompts explain their purpose; there is no account, so no account deletion or Sign in with Apple is needed |
 | Testing | Unit tests for the link parser and database layer; one end-to-end test per requirement R1 to R6 |

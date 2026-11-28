@@ -1,0 +1,62 @@
+{
+  "appName": "MindPin",
+  "greeting": {
+    "morning": "صبح بخیر",
+    "afternoon": "دوپہر بخیر",
+    "evening": "شام بخیر"
+  },
+  "greetingWithName": "{{greeting}}، {{name}}",
+  "searchPlaceholder": "لوگ، جگہیں اور نوٹس تلاش کریں",
+  "searchA11y": "اپنی محفوظ کی ہوئی ہر چیز میں تلاش کریں",
+  "clearSearchA11y": "تلاش صاف کریں",
+  "profileA11y": "اپنا پروفائل کھولیں",
+  "profileNoName": "؟",
+  "people": "لوگ",
+  "peopleA11y": "لوگ دکھائیں",
+  "places": "جگہیں",
+  "placesA11y": "جگہیں دکھائیں",
+  "notes": "نوٹس",
+  "notesA11y": "نوٹس کھولیں",
+  "recentlySaved": "حال ہی میں محفوظ کیے گئے",
+  "results": "نتائج",
+  "noResults": "\"{{text}}\" سے کچھ نہیں ملا۔",
+  "empty": "ابھی کچھ محفوظ نہیں۔ کسی اور ایپ سے لوکیشن MindPin میں شیئر کریں، یا جگہ شامل کرنے یا نوٹ لکھنے کے لیے + دبائیں۔",
+  "emptyPeople": "ابھی کوئی شخص نہیں۔ کسی کے لیے جگہ محفوظ کریں تو وہ یہاں نظر آئے گا۔",
+  "emptyPlaces": "ابھی کوئی جگہ نہیں۔ شامل کرنے کے لیے + دبائیں۔",
+  "add": {
+    "openA11y": "جگہ یا نوٹ شامل کریں",
+    "closeA11y": "شامل کرنے کا مینو بند کریں",
+    "note": "نیا نوٹ",
+    "noteA11y": "نیا نوٹ لکھیں",
+    "place": "جگہ شامل کریں",
+    "placeA11y": "خود سے جگہ شامل کریں"
+  },
+  "theme": {
+    "toDarkA11y": "گہری تھیم پر جائیں",
+    "toLightA11y": "ہلکی تھیم پر جائیں"
+  },
+  "swipe": {
+    "editA11y": "{{name}} میں ترمیم کریں",
+    "deleteA11y": "{{name}} حذف کریں"
+  },
+  "placesBadge_one": "{{count}}\nجگہ",
+  "placesBadge_other": "{{count}}\nجگہیں",
+  "noPlacesYet": "ابھی کوئی جگہ نہیں",
+  "notVisitedYet": "ابھی تک نہیں گئے",
+  "visited": "{{when}} گئے",
+  "saved": "{{when}} محفوظ کیا",
+  "openPersonA11y": "{{name}} کھولیں",
+  "openPlaceA11y": "{{label}} کھولیں",
+  "openNoteA11y": "نوٹ {{title}} کھولیں",
+  "untitledNote": "نیا نوٹ",
+  "neverVisited": "{{when}} محفوظ کیا، ابھی تک نہیں گئے",
+  "planVisit": "جانے کا ارادہ کریں",
+  "planVisitA11y": "جانے کی تیاری کے لیے {{label}} کھولیں",
+  "loadFailed": "آپ کی محفوظ چیزیں لوڈ نہیں ہو سکیں۔ ایپ بند کر کے دوبارہ کھولیں۔",
+  "takeMe": {
+    "title": "مجھے {{name}} کے پاس لے چلیں",
+    "go": "{{label}} کا راستہ دکھائیں",
+    "goA11y": "{{name}} کی جگہ {{label}} کا راستہ کھولیں",
+    "choose": "کون سی جگہ؟"
+  }
+}

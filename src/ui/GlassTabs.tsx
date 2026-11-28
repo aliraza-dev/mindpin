@@ -220,7 +220,9 @@ export function GlassTabs(props: Props) {
               styles.lens,
               {
                 top: -LENS_OVER - 1,
-                left: PAD - LENS_OVER - 1,
+                // The lens is placed from the row's physical left edge, which its positions
+                // are measured from. In a right-to-left layout that edge is written "right".
+                [rtl ? 'right' : 'left']: PAD - LENS_OVER - 1,
                 width: slot + LENS_OVER * 2,
                 height: lensHeight,
                 borderRadius: lensHeight / 2.4,

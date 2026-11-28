@@ -1,0 +1,28 @@
+{
+  "title": "آپ کا پروفائل",
+  "back": "واپس جائیں",
+  "noNameMark": "؟",
+  "onPhone": "اسی فون پر محفوظ ہے۔",
+  "firstName": "پہلا نام",
+  "firstNameHint": "ہوم اسکرین آپ کو اسی نام سے مخاطب کرتی ہے۔ نام نہ چاہیں تو خالی چھوڑ دیں۔",
+  "tooLong": "50 یا اس سے کم حروف استعمال کریں۔",
+  "save": "محفوظ کریں",
+  "saveA11y": "اپنا پہلا نام محفوظ کریں",
+  "saveFailed": "آپ کا نام محفوظ نہیں ہو سکا۔ دوبارہ کوشش کریں۔",
+  "loadFailed": "یہ اسکرین لوڈ نہیں ہو سکی۔ واپس جا کر دوبارہ کوشش کریں۔",
+  "later": "MindPin میں کوئی اکاؤنٹ نہیں۔ یہ نام صرف آپ کو مخاطب کرنے کے لیے ہے۔",
+  "counts": {
+    "people_one": "شخص",
+    "people_other": "لوگ",
+    "peopleA11y_one": "{{count}} شخص محفوظ",
+    "peopleA11y_other": "{{count}} لوگ محفوظ",
+    "places_one": "جگہ",
+    "places_other": "جگہیں",
+    "placesA11y_one": "{{count}} جگہ محفوظ",
+    "placesA11y_other": "{{count}} جگہیں محفوظ",
+    "notes_one": "نوٹ",
+    "notes_other": "نوٹس",
+    "notesA11y_one": "{{count}} نوٹ",
+    "notesA11y_other": "{{count}} نوٹس"
+  }
+}

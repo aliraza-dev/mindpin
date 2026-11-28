@@ -36,6 +36,7 @@ Assumed in the spec (see "Assumptions and open decisions"). If the owner changes
 - Type check: `npx tsc --noEmit`
 - Lint: `npm run lint`
 - Format: `npm run format`
+- Urdu and Arabic text: edit `scripts/translations/ur.py` or `ar.py`, then run `python scripts/translations/build.py` (never edit `src/i18n/ur/` or `src/i18n/ar/` by hand; see `src/i18n/TRANSLATIONS.md`)
 - End-to-end: `npm run e2e` (needs the Maestro CLI and a running emulator; see `e2e/README.md`)
 - Cloud build for a test phone: `npx eas-cli build --profile development --platform android` (profiles in `eas.json`; the development profile is for test phones and must never be used for a store build), then `npx expo start --dev-client`
 - Maps: the Android map needs `GOOGLE_MAPS_ANDROID_KEY` in `.env`, then a rebuild (`npx expo run:android`). Without it the app builds and shows the address instead of the map.

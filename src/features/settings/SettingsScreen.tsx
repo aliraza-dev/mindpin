@@ -5,7 +5,7 @@
 import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { I18nManager, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { getSetting } from '../../db/settings';
@@ -61,7 +61,8 @@ export function SettingsScreen() {
           </Text>
           <Text style={styles.note}>{t('settings:profile.detail')}</Text>
         </View>
-        <Text style={styles.chevron}>›</Text>
+        {/* Points onward: the other way round in a right-to-left layout. */}
+        <Text style={styles.chevron}>{I18nManager.isRTL ? '‹' : '›'}</Text>
       </Pressable>
 
       <View style={styles.card}>
