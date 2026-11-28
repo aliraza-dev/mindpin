@@ -112,6 +112,8 @@ Decisions during the build (2026-11-27):
 ## v1 non-goals
 
 - Receipts, voice notes, and photos as memory types (phase 3).
+- A photo attached to a place. Considered and dropped (owner decision, 2026-11-29): Android's app backup allows 25 MB, so photos would either be left out of the backup or risk stopping it.
+- A home-screen widget. Not built in v1 (2026-11-29): it needs native widget code that cannot be tested without a phone, and "Take me there" (R6.6) covers the same need.
 - AI question answering (phase 2).
 - Automatic background visit detection.
 - Turn-by-turn navigation; MindPin hands off to the user's maps app.
