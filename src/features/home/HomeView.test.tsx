@@ -93,6 +93,7 @@ function setup(overrides: Partial<Parameters<typeof HomeView>[0]> = {}) {
     onOpenNote: jest.fn(),
     onToggleTheme: jest.fn(),
     onOpenProfile: jest.fn(),
+    onNavigate: jest.fn(),
     onEditPerson: jest.fn(),
     onDeletePerson: jest.fn(),
     onEditPlace: jest.fn(),
@@ -318,5 +319,29 @@ describe('HomeView', () => {
     await view;
     await fireEvent.press(screen.getByRole('button', { name: 'Open your profile' }));
     expect(handlers.onOpenProfile).toHaveBeenCalledTimes(1);
+  });
+
+  it('offers "Take me there" when the search is one person’s name (R6.6)', async () => {
+    const mine = places.filter((entry) => entry.personName === 'Ahmed Raza');
+    const { handlers, view } = setup({
+      searchText: 'ahmed',
+      results: mine.map((entry) => ({ memory: entry.place, personName: entry.personName })),
+    });
+    await view;
+    expect(screen.getByRole('header', { name: 'Take me to Ahmed Raza' })).toBeTruthy();
+    const first = mine[0].place;
+    await fireEvent.press(
+      screen.getByRole('button', { name: `Open navigation to Ahmed Raza's ${first.title}` }),
+    );
+    expect(handlers.onNavigate).toHaveBeenCalledWith(first);
+  });
+
+  it('makes no such offer when the search is not a name', async () => {
+    const { view } = setup({
+      searchText: 'main',
+      results: [{ memory: places[0].place, personName: places[0].personName }],
+    });
+    await view;
+    expect(screen.queryByText(/^Take me to/)).toBeNull();
   });
 });

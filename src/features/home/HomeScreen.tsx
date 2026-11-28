@@ -15,6 +15,7 @@ import type { SqlDatabase } from '../../db/types';
 import { logEvent } from '../../lib/log';
 import { useDbQuery } from '../../lib/useDbQuery';
 import { AddMenu } from '../../ui/AddMenu';
+import { openInMaps } from '../links/externalLinks';
 import { useTabBarSpace } from '../navigation/tabBarSpace';
 import { themed, useScheme } from '../../ui/theme';
 import { tokens } from '../../ui/tokens';
@@ -163,6 +164,9 @@ export function HomeScreen() {
         scheme={scheme}
         onToggleTheme={() => void chooseTheme(oppositeOf(scheme))}
         onOpenProfile={() => router.push('/profile')}
+        onNavigate={async (place) => {
+          if (!(await openInMaps(place))) Alert.alert(t('places:cannotNavigate'));
+        }}
         onEditPerson={(personId) => router.push(`/person/${personId}/edit`)}
         onDeletePerson={confirmDeletePerson}
         onEditPlace={(placeId) => router.push(`/place/${placeId}/edit`)}

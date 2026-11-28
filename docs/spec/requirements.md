@@ -213,6 +213,7 @@ As a user, I want to search everything I saved so that I can find a place in sec
 3. The home screen SHALL offer People, Places, and Notes views, plus a map view showing all pins.
 4. Search SHALL work fully offline.
 5. The app SHALL have a bottom bar with Home, Map, and Settings. The home screen SHALL have a floating + button that offers New note and Add place. The home screen search bar SHALL be plain text search with no microphone; Ask MindPin SHALL NOT appear in v1.
+6. WHEN the text typed in the home search is the name of one person, whole or in part, the results SHALL begin with a "Take me there" offer: one button that opens navigation to that person's place, or a choice of up to four places when they have several. The offer SHALL be typed only: no microphone (added 2026-11-29). It SHALL NOT appear when the typed words fit more than one person, or when the person has no place with a pin or an address.
 
 ### R7. No account
 

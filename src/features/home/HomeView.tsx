@@ -20,6 +20,7 @@ import type { Person } from '../../db/people';
 import type { PlaceSummary } from '../../db/placeSummaries';
 import type { SearchResult } from '../../db/search';
 import { Avatar, initialsOf } from '../../ui/Avatar';
+import { Button } from '../../ui/Button';
 import { EmptyIllustration } from '../../ui/EmptyIllustration';
 import { GlassSwitch } from '../../ui/GlassSwitch';
 import { GlassTabs } from '../../ui/GlassTabs';
@@ -32,6 +33,7 @@ import { themed, useColors, type Scheme } from '../../ui/theme';
 import { ThemeToggle } from '../../ui/ThemeToggle';
 import { tokens, touchSlop } from '../../ui/tokens';
 import { notePreview } from '../notes/noteText';
+import { takeMeThere } from './takeMeThere';
 import { isTabSwipe, tabAfterSwipe } from '../navigation/swipeTabs';
 import { agoText, lastVisitedLabel } from '../visits/lastVisited';
 import type { StalePlace } from '../visits/stalePlaces';
@@ -61,6 +63,8 @@ type Props = {
   scheme: Scheme;
   onToggleTheme: () => void;
   onOpenProfile: () => void;
+  // Opens navigation to a place, from the "Take me there" offer in the search.
+  onNavigate: (place: Memory) => void;
   // Reached by sliding a row aside. Deleting asks first; the screen does the asking.
   onEditPerson: (personId: string) => void;
   onDeletePerson: (person: Person) => void;
@@ -106,6 +110,7 @@ export function HomeView(props: Props) {
   useEffect(() => {
     keep({ index: VIEWS.indexOf(view), searching: results !== null, change: props.onChangeView });
   });
+  const going = takeMeThere(props.searchText, results);
   const paintOf = (person: Person) => personPaint(person.color, colors);
   // The side the new list comes in from: Places is after People.
   const forward = I18nManager.isRTL ? -1 : 1;
@@ -276,6 +281,42 @@ export function HomeView(props: Props) {
 
       {results ? (
         <>
+          {/* The typed text is one person's name: offer navigation to their place. */}
+          {going ? (
+            <View style={styles.going}>
+              <Text accessibilityRole="header" style={styles.goingTitle}>
+                {t('home:takeMe.title', { name: going.personName })}
+              </Text>
+              {going.places.length === 1 ? (
+                <Button
+                  size="large"
+                  label={t('home:takeMe.go', { label: going.places[0].title })}
+                  accessibilityLabel={t('home:takeMe.goA11y', {
+                    name: going.personName,
+                    label: going.places[0].title,
+                  })}
+                  onPress={() => props.onNavigate(going.places[0])}
+                />
+              ) : (
+                <>
+                  <Text style={styles.goingHint}>{t('home:takeMe.choose')}</Text>
+                  <View style={styles.goingChoices}>
+                    {going.places.map((place) => (
+                      <Button
+                        key={place.id}
+                        label={place.title}
+                        accessibilityLabel={t('home:takeMe.goA11y', {
+                          name: going.personName,
+                          label: place.title,
+                        })}
+                        onPress={() => props.onNavigate(place)}
+                      />
+                    ))}
+                  </View>
+                </>
+              )}
+            </View>
+          ) : null}
           <Text accessibilityRole="header" style={styles.heading}>
             {t('home:results')}
           </Text>
@@ -498,6 +539,17 @@ const useStyles = themed((colors) =>
     },
     clearBarA: { transform: [{ rotate: '45deg' }] },
     clearBarB: { transform: [{ rotate: '-45deg' }] },
+    // "Take me there": one clear way to go, above the results.
+    going: {
+      marginTop: 18,
+      padding: 14,
+      gap: 10,
+      borderRadius: tokens.radius.cardMax,
+      backgroundColor: colors.tealSoft,
+    },
+    goingTitle: { fontFamily: tokens.font.headingBold, fontSize: 18, color: colors.tealText },
+    goingHint: { fontFamily: tokens.font.body, fontSize: 13, color: colors.tealText },
+    goingChoices: { flexDirection: 'row', flexWrap: 'wrap', gap: 9 },
     chips: { marginTop: 17 },
     heading: {
       marginTop: 18,

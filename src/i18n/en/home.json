@@ -52,5 +52,11 @@
   "neverVisited": "Saved {{when}}, not visited yet",
   "planVisit": "Plan a visit",
   "planVisitA11y": "Open {{label}} to plan a visit",
-  "loadFailed": "Your saved things could not be loaded. Close the app and open it again."
+  "loadFailed": "Your saved things could not be loaded. Close the app and open it again.",
+  "takeMe": {
+    "title": "Take me to {{name}}",
+    "go": "Navigate to {{label}}",
+    "goA11y": "Open navigation to {{name}}'s {{label}}",
+    "choose": "Which place?"
+  }
 }
